@@ -1,3 +1,4 @@
+
         return builder.routes()
                 .route("auth-service", r -> r.path("/auth/**")
                         .uri("lb://JWT-AUTH-SERVICE")) 

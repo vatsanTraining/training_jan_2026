@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.entity.Customer;
+import com.example.demo.exceptions.ElementNotFoundException;
 import com.example.demo.services.CustomerService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -94,7 +95,7 @@ public class CustomerController {
 	}
 	
 	@GetMapping(path ="/{id}",produces = "application/json")
-	public ResponseEntity<Customer> findById(@PathVariable long id) {
+	public ResponseEntity<Customer> findById(@PathVariable long id) throws ElementNotFoundException {
 		
 		return ResponseEntity.ok().body(service.findById(id));
 	}
@@ -102,7 +103,7 @@ public class CustomerController {
 	
 	
 	@DeleteMapping(path = "/{id}")
-public ResponseEntity<Void> deleteById(@PathVariable long id) {
+public ResponseEntity<Void> deleteById(@PathVariable long id) throws ElementNotFoundException {
 		
 		this.service.removeCustomer(id);
 		

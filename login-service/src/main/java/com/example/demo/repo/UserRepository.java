@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.example.demo.entity.WebUser;
 
 public interface UserRepository extends JpaRepository<WebUser, Long> {
+	
 	boolean existsByUsername(String username);
 
 	boolean existsByEmail(String email);

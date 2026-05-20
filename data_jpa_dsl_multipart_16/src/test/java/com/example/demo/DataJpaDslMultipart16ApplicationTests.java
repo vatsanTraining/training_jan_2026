@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import com.example.demo.entity.Customer;
+import com.example.demo.exceptions.ElementNotFoundException;
 import com.example.demo.services.CustomerService;
 
 @SpringBootTest
@@ -17,7 +18,7 @@ class DataJpaDslMultipart16ApplicationTests {
 		CustomerService service;
 		
 		@Test
-		void testMethod() {
+		void testMethod() throws ElementNotFoundException {
 		
 			
 			Customer actual = service.findById(1L);

@@ -19,4 +19,6 @@ management:
       show-details: always
 
 jwt:
-  secret: "${secret}"
+ secret: 840OUHb4vZMQLfDTg0PPpn6vdIbHItcAwfAJw30nE/Y=
+ expiration:
+   ms: 10

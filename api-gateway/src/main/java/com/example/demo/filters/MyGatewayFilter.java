@@ -64,7 +64,10 @@ public class MyGatewayFilter implements GatewayFilter {
 	            String username = jwtUtil.extractUsername(token);
 	            ServerHttpRequest mutatedRequest = exchange.getRequest().mutate()
 	                    .header("X-Auth-User", username)
+	                    .header("Authorization", authHeader) 
 	                    .build();
+
+	            
 
 	            return chain.filter(exchange.mutate().request(mutatedRequest).build());
 	        }

@@ -3,6 +3,12 @@ server:
 spring:
   application:
     name: login-service
+  config:
+    import: "optional:configserver:http://localhost:8888" 
+  cloud:
+    config:
+      fail-fast: false 
+    
   datasource:
     url: jdbc:h2:file:~/trainDb
     username: sa
@@ -37,3 +43,4 @@ jwt:
  secret: 840OUHb4vZMQLfDTg0PPpn6vdIbHItcAwfAJw30nE/Y=
  expiration:
    ms: 10
+   

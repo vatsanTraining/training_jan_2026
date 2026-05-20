@@ -12,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.example.demo.entity.Customer;
+import com.example.demo.exceptions.ElementNotFoundException;
 import com.example.demo.ifaces.CustomerRepository;
 
 @ExtendWith(MockitoExtension.class)
@@ -25,7 +26,7 @@ public class CustomerServiceTest {
 	CustomerRepository repo;
 	
 	@Test
-	void testMethod() {
+	void testMethod() throws ElementNotFoundException {
 	
 		when(repo.findById(1L)).thenReturn(Optional.of(new Customer(1L,"Ramesh", 9002232, "ram@abc.com")));
 		

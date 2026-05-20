@@ -5,7 +5,9 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.support.ReloadableResourceBundleMessageSource;
 
 import com.example.demo.entity.Customer;
 
@@ -64,5 +66,16 @@ public class DataJpaDslMultipart16Application {
 	Customer ram() {
 		
 		return Customer.builder().customerName("Suresh").email("rsur@abc.com").phoneNumber(40205024).build();
+	}
+	
+	@Bean
+	MessageSource messageSouce() {
+		
+		ReloadableResourceBundleMessageSource source = new ReloadableResourceBundleMessageSource();
+		
+		source.setBasename("classpath:messages");
+		source.setDefaultEncoding("UTF-8");
+		
+		return source;	
 	}
 }
