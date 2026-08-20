@@ -36,20 +36,11 @@ pipeline {
             steps {
                 script {
                     echo "App is Built and Tagged as ${APP_NAME}:latest"
-
                     sh "${DOCKER_PATH} rm -f ${APP_NAME} || true"
-
                     sh "${DOCKER_PATH} run -d --name ${APP_NAME} -p 8081:8080 ${APP_NAME}:latest"
-
-                     echo "App is live at http://localhost:8081"
-
-
+                    echo "App is live at http://localhost:8081"
                 }
             }
         }
     }
 }
-
-
-
-
